@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon miroir du moment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAF0EF;--surface:#F8FBFA;--ink:#1C3336;--muted:#546B6F;--accent:#2F6F6A;--accent-ink:#FFFFFF;
+  --gold:#B88A3E;--line:#CBDAD7;--soft:#DCE8E6;color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121D1F;--surface:#1A282A;--ink:#E6EFEE;--muted:#93A9AC;--accent:#6FB9B1;--accent-ink:#0F1C1D;
+    --gold:#D4AE66;--line:#2B3F41;--soft:#223335;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121D1F;--surface:#1A282A;--ink:#E6EFEE;--muted:#93A9AC;--accent:#6FB9B1;--accent-ink:#0F1C1D;
+  --gold:#D4AE66;--line:#2B3F41;--soft:#223335;color-scheme:dark;
+}
+:root{--sh:.6;--sh2:.16}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sh:.14;--sh2:.04}}
+:root[data-theme="dark"]{--sh:.14;--sh2:.04}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:44px 20px 72px}
+h1,h2,h3{font-family:"Young Serif",Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2.1rem,7vw,2.9rem);letter-spacing:-.01em}
+.sub{margin:.5rem 0 0;font-size:1.15rem;color:var(--accent);font-weight:500}
+.intro{margin:1.5rem 0 0;color:var(--muted);max-width:52ch}
+form{margin-top:2.5rem;position:relative;isolation:isolate;overflow:hidden;padding:1.6rem 1.3rem 1.8rem;border-radius:28px;border:1px solid var(--line);background:linear-gradient(155deg,var(--surface) 0%,var(--soft) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,var(--sh)),inset 0 0 0 1px rgba(255,255,255,calc(var(--sh)*.25)),0 24px 48px -28px rgba(10,30,32,.45)}
+form::before,form::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border-radius:inherit}
+form::before{background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,var(--sh)) 47%,rgba(255,255,255,var(--sh2)) 53%,transparent 68%);background-size:260% 100%;background-position:70% 0}
+form::after{background:radial-gradient(circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,calc(var(--sh)*.7)),transparent 45%)}
+fieldset{border:0;padding:0;margin:0 0 2.4rem}
+legend{font-family:"Young Serif",Georgia,serif;font-size:1.35rem;padding:0;margin-bottom:.35rem}
+.hint{margin:0 0 .9rem;color:var(--muted);font-size:.95rem}
+.opt{display:flex;gap:.8rem;align-items:flex-start;padding:.8rem .95rem;margin:0 0 .55rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opt input{flex:none;width:1.25rem;height:1.25rem;margin:.22rem 0 0;accent-color:var(--accent)}
+.opt span{flex:1}
+button{font:inherit;cursor:pointer}
+.go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:.95rem 2rem;font-weight:600;font-size:1.05rem}
+.go:hover{filter:brightness(1.08)}
+.go:focus-visible,.ghost:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.err{margin:1rem 0 0;color:#B3412F;font-weight:500}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#F0907E}}
+:root[data-theme="dark"] .err{color:#F0907E}
+#mirror{margin-top:3.5rem;outline:none}
+.arch{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--surface) 0%,var(--soft) 100%);border:2px solid var(--gold);border-radius:50% 50% 28px 28px / 140px 140px 28px 28px;padding:5.2rem 2rem 2.2rem;box-shadow:inset 0 1px 0 rgba(255,255,255,var(--sh)),0 28px 56px -30px rgba(10,30,32,.5)}
+.arch::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,var(--sh)) 47%,rgba(255,255,255,var(--sh2)) 53%,transparent 68%);background-size:260% 100%;background-position:70% 0}
+.arch>*{position:relative}
+.arch h2{font-size:clamp(1.5rem,5vw,2rem);text-align:center;margin-bottom:.9rem;text-wrap:balance}
+.goal{text-align:center;color:var(--accent);font-weight:500;margin:0 0 1.6rem}
+.arch p{margin:0 0 1.1rem}
+.arch p:last-child{margin-bottom:0}
+.aide{margin:1.8rem 0 0;padding-left:1.1rem;border-left:3px solid var(--gold)}
+.aide p{margin:0}
+.allah{margin:1.8rem 0 0;padding:1.3rem 1.4rem;background:var(--soft);border-radius:18px}
+.allah p{margin:0}
+.allah .verse{margin:1rem 0 0;text-align:center;font-family:"Young Serif",Georgia,serif;font-size:1.02rem;line-height:1.7}
+.allah .verse + .ref{text-align:center}
+.qb{font-family:"Amiri Quran","Noto Naskh Arabic","Scheherazade New","Traditional Arabic",serif;font-size:1.7em;line-height:0;color:var(--gold);vertical-align:-.12em}
+.allah .ref{margin-top:.6rem;font-size:.9rem;color:var(--muted)}
+.next{margin-top:2rem}
+.next h3{font-size:1.35rem;margin-bottom:.5rem}
+.next p{margin:0}
+.ghost{margin-top:2rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.65rem 1.3rem}
+.ghost:hover{border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  form::before{animation:sheen 10s ease-in-out infinite}
+  #mirror.show .arch::before{animation:sheen 2.6s ease-out .4s 1 both}
+  @keyframes sheen{0%{background-position:100% 0}50%,100%{background-position:0% 0}}
+  #mirror.show .arch{animation:rise .6s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:420px){.arch{padding:4.6rem 1.3rem 1.8rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mon miroir du moment</h1>
+    <p class="sub">Où en suis-je vraiment ?</p>
+    <p class="intro">Ma sœur, prends 2 minutes. Coche ce qui te ressemble en ce moment, sans te juger. Ce n’est pas un test : il n’y a pas de mauvaise réponse.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <fieldset id="p1">
+      <legend>Mon quotidien</legend>
+      <label class="opt"><input type="checkbox" data-p="A"><span>J’ai des listes et un planning, mais je ne trouve pas le moment de poser mes prières sereinement.</span></label>
+      <label class="opt"><input type="checkbox" data-p="A"><span>Je gère tout et on me dit que je suis forte, mais je n’ai presque jamais un moment pour moi.</span></label>
+      <label class="opt"><input type="checkbox" data-p="A"><span>Même quand j’organise ma journée, j’ai l’impression d’être en retard.</span></label>
+      <label class="opt"><input type="checkbox" data-p="B"><span>Mes journées partent dans tous les sens : je réponds au plus urgent, au fur et à mesure.</span></label>
+      <label class="opt"><input type="checkbox" data-p="B"><span>Je fais le minimum pour mes prières et je les repousse souvent à la dernière minute.</span></label>
+      <label class="opt"><input type="checkbox" data-p="B"><span>Je ne sais plus par où commencer.</span></label>
+    </fieldset>
+
+    <fieldset id="p2">
+      <legend>Ce que je ressens</legend>
+      <label class="opt"><input type="checkbox"><span>Je suis épuisée, même après une nuit de sommeil.</span></label>
+      <label class="opt"><input type="checkbox"><span>Je culpabilise de ne pas en faire assez, pour mes enfants, ma foi ou ma maison.</span></label>
+      <label class="opt"><input type="checkbox"><span>Je me sens seule face à tout ça, même entourée.</span></label>
+      <label class="opt"><input type="checkbox" data-help><span>Je me dis que personne ne sait faire comme moi, alors je préfère tout porter.</span></label>
+      <label class="opt"><input type="checkbox" data-help><span>Je me dis que de toute façon personne ne saura vraiment m’aider.</span></label>
+      <label class="opt"><input type="checkbox" data-help><span>J’ai peur qu’on m’aide mal, et que ce soit pire ou que je doive tout refaire.</span></label>
+      <label class="opt"><input type="checkbox" data-help><span>J’ai l’impression de ne pouvoir compter sur personne.</span></label>
+      <label class="opt"><input type="checkbox"><span>Quand je suis fatiguée, je me dis que je devrais mieux gérer.</span></label>
+    </fieldset>
+
+    <fieldset id="p3">
+      <legend>Ce que j’aimerais</legend>
+      <p class="hint">Choisis ce qui te parle le plus.</p>
+      <label class="opt"><input type="radio" name="goal" value="retrouver la sérénité"><span>Retrouver la sérénité</span></label>
+      <label class="opt"><input type="radio" name="goal" value="tenir tes prières sans courir"><span>Tenir mes prières sans courir</span></label>
+      <label class="opt"><input type="radio" name="goal" value="être fière de toi à la fin de la journée"><span>Être fière de moi à la fin de la journée</span></label>
+      <label class="opt"><input type="radio" name="goal" value="te sentir en paix avec Allah"><span>Me sentir en paix avec Allah</span></label>
+    </fieldset>
+
+    <button class="go" type="submit">Voir mon miroir</button>
+    <p class="err" id="err" role="alert" hidden>Coche au moins deux cases dans « Mon quotidien » pour que ton miroir soit juste.</p>
+  </form>
+
+  <section id="mirror" tabindex="-1" aria-live="polite" hidden></section>
+</main>
+
+<script>
+(function(){
+  var NB = "\u00a0";
+  var P = {
+    A: {
+      t: "Tu portes tout, avec force",
+      p: [
+        "Ma sœur, d’après tes réponses, tu es quelqu’un d’organisé. Tu as tes listes, ton planning, et tu fais avancer ta maison, tes enfants et ton quotidien. Les autres te voient comme quelqu’un de fort. Toi, tu sais ce que ça te coûte.",
+        "Ce qui te manque, ce n’est pas de l’organisation. C’est une place pour toi dans ce planning, un moment pour poser tes prières sereinement, au lieu de les glisser entre deux urgences. Tu as déjà tout ce qu’il faut pour avancer, sauf un chemin qui compte ton énergie et ton rythme à toi.",
+        "Tu n’es pas en retard, et tu n’as pas échoué. Tu fais beaucoup, depuis longtemps, souvent seule."
+      ],
+      n: "De l’autre côté, il y a une journée où tu as ta place dans ton propre planning, et des prières posées, pas glissées entre deux urgences."
+    },
+    B: {
+      t: "Tu tiens bon, même quand tout déborde",
+      p: [
+        "Ma sœur, d’après tes réponses, tes journées vont vite et dans tous les sens. Tu réponds à l’urgent, puis à l’urgent suivant, et il ne reste souvent presque rien pour toi, ni pour tes prières. Tu fais le minimum que tu peux, et parfois tu ne sais plus par où commencer.",
+        "Ce n’est pas un manque de volonté, ni un manque de foi. Quand tout déborde, ce qui est important passe naturellement après ce qui crie le plus fort. C’est un effet de la charge que tu portes, pas ce que tu es.",
+        "Tu n’as pas besoin de tout comprendre ni de tout changer pour commencer. Un tout petit premier pas suffit, et tu n’as pas à le faire seule."
+      ],
+      n: "De l’autre côté, il y a une journée plus légère, où tes prières ont leur moment et où tu sais par où commencer."
+    },
+    C: {
+      t: "Tu avances en équilibre, un jour après l’autre",
+      p: [
+        "Ma sœur, d’après tes réponses, tes journées ne se ressemblent pas. Certains jours, tu es organisée, tu avances et tout tient. D’autres jours, tout déborde, tu cours après l’urgent et il ne reste presque rien pour toi, ni pour tes prières.",
+        "Ce qui t’épuise, ce n’est pas seulement la charge. C’est de ne pas savoir quelle journée tu vas avoir, et de devoir te remettre debout à chaque fois. Ça demande beaucoup d’énergie, et tu en fournis déjà beaucoup.",
+        "Tu n’es pas irrégulière par manque de volonté ou de foi. Tu t’adaptes à une vie qui change tout le temps, souvent seule. Et le fait que certains jours se passent bien montre que tu sais le faire : il te manque un rythme qui tienne aussi les jours difficiles."
+      ],
+      n: "De l’autre côté, il y a des repères qui tiennent même les jours lourds, et une paix qui ne dépend plus de la journée que tu auras."
+    }
+  };
+  var AIDE = "Dans tes réponses, une pensée revient : que personne ne saura vraiment t’aider, ou qu’on t’aidera mal. Cette pensée n’est pas un défaut, elle s’est peut-être construite à force de porter beaucoup, longtemps. Mais te faire accompagner n’enlève rien à ta force. Et même quand les gens autour de toi manquent, tu n’es pas seule pour autant.";
+  var ALLAH = "Allah est <em>Al-Wadud</em>, le Très Affectueux, et <em>Al-Qarib</em>, le Très Proche : Il ne t’abandonne jamais. Il te suffit de te tourner vers Lui.";
+  var VERSE = '<span class="qb" aria-hidden="true">\uFD3E</span>' + NB + "Si Mes serviteurs t’interrogent à Mon sujet, [qu’ils sachent que] Je suis proche. J’exauce l’invocation de celui qui M’invoque [sincèrement]. Qu’ils répondent à Mon appel [en se soumettant à Moi] et qu’ils croient en Moi, afin qu’ils soient bien guidés." + NB + '<span class="qb" aria-hidden="true">\uFD3F</span>';
+
+  var f = document.getElementById("f");
+  var err = document.getElementById("err");
+  var out = document.getElementById("mirror");
+  f.addEventListener("pointermove", function(e){
+    var r = f.getBoundingClientRect();
+    f.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+    f.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+  });
+
+  function n(sel){ return f.querySelectorAll(sel).length; }
+
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    var a = n('#p1 input[data-p="A"]:checked');
+    var b = n('#p1 input[data-p="B"]:checked');
+    if (a + b < 2){ err.hidden = false; return; }
+    err.hidden = true;
+
+    var key = Math.abs(a - b) <= 1 ? "C" : (a > b ? "A" : "B");
+    var prof = P[key];
+    var help = n("#p2 input[data-help]:checked");
+    var goal = f.querySelector('input[name="goal"]:checked');
+
+    var html = '<div class="arch"><h2>' + prof.t + '</h2>';
+    if (goal) html += '<p class="goal">Ce que tu cherches : ' + goal.value + '</p>';
+    html += prof.p.map(function(x){ return "<p>" + x + "</p>"; }).join("") + "</div>";
+    if (help >= 2) html += '<div class="aide"><p>' + AIDE + "</p></div>";
+    html += '<div class="allah"><p>' + ALLAH + '</p><blockquote class="verse">' + VERSE + '</blockquote><p class="ref">Sourate Al-Baqara, 2:186</p></div>';
+    html += '<div class="next"><h3>Et maintenant ?</h3><p>' + prof.n + " Ça existe, et ça se construit dans «" + NB + "Mère Sereine en 90 jours" + NB + "».</p></div>";
+    html += '<button type="button" class="ghost" id="again">Refaire le miroir</button>';
+
+    out.innerHTML = html;
+    out.hidden = false;
+    out.classList.remove("show");
+    void out.offsetWidth;
+    out.classList.add("show");
+    out.focus({preventScroll:true});
+    out.scrollIntoView({behavior:"smooth", block:"start"});
+
+    document.getElementById("again").addEventListener("click", function(){
+      out.hidden = true;
+      out.innerHTML = "";
+      f.reset();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+})();
+</script>
+</body>
+</html>
